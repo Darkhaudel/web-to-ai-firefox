@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+web-ext-artifacts/
+*.xpi
+*.zip
+*.crx
+*.pem
+.vscode/
+node_modules/

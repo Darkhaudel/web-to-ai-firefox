@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web to AI - Gestionnaire de Dossiers & Sources</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <div class="manager-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="brand-icon">📚</span>
+          <div>
+            <h1>Web to AI</h1>
+            <p>Dossiers & Sources pour IA</p>
+          </div>
+        </div>
+        <button id="btn-create-folder" class="btn-create-folder" type="button" title="Créer un nouveau dossier">
+          + Nouveau dossier
+        </button>
+      </div>
+
+      <div class="sidebar-section-title">MES DOSSIERS</div>
+      <div class="folder-list" id="folder-list">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-backup-export" class="sidebar-footer-btn" type="button" title="Exporter une sauvegarde JSON de tous les dossiers">
+          💾 Sauvegarde
+        </button>
+        <button id="btn-backup-import" class="sidebar-footer-btn" type="button" title="Restaurer une sauvegarde JSON">
+          📥 Restaurer
+        </button>
+        <input type="file" id="input-import-file" accept=".json" style="display:none;">
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Action Bar -->
+      <header class="content-header">
+        <div class="folder-info">
+          <div class="title-edit-wrapper">
+            <h2 id="current-folder-title">Nom du Dossier</h2>
+            <button id="btn-rename-folder" class="btn-icon-subtle" type="button" title="Renommer ce dossier">✏️</button>
+          </div>
+          <p id="current-folder-meta">0 source • ~0 mots</p>
+        </div>
+
+        <div class="header-export-actions">
+          <button id="btn-copy-ai-prompt" class="btn-primary-action" type="button">
+            ✨ Copier pour l'IA
+          </button>
+          <button id="btn-download-unified-md" class="btn-secondary-action" type="button">
+            📝 Markdown (.md)
+          </button>
+          <button id="btn-print-unified-pdf" class="btn-secondary-action" type="button">
+            🖨️ Imprimer / PDF
+          </button>
+          <div class="ai-links-group" id="manager-ai-links">
+            <!-- Multi-AI quick links rendered dynamically -->
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body: Split View -->
+      <div class="workspace-grid">
+        <!-- Left: Sources in Folder -->
+        <section class="articles-panel">
+          <div class="panel-header">
+            <h3>Sources du dossier (<span id="panel-article-count">0</span>)</h3>
+            <button id="btn-clear-articles" class="btn-link-danger" type="button" title="Retirer toutes les sources de ce dossier">
+              Tout vider
+            </button>
+          </div>
+
+          <div class="panel-search-bar">
+            <input type="search" id="input-search-sources" placeholder="🔍 Filtrer les sources (titre, chaîne, site, contenu)...">
+          </div>
+
+          <div class="articles-cards-container" id="articles-cards-container">
+            <!-- Sources rendered here -->
+          </div>
+        </section>
+
+        <!-- Right: AI Preview & Prompt Inspector -->
+        <section class="prompt-preview-panel">
+          <div class="panel-header">
+            <div class="preview-tabs">
+              <button class="preview-tab active" data-view="prompt" type="button">Prompt IA</button>
+              <button class="preview-tab" data-view="markdown" type="button">Markdown brut</button>
+              <button class="preview-tab" data-view="settings" type="button">Consigne IA</button>
+            </div>
+            <button id="btn-copy-preview-content" class="btn-copy-small" type="button">
+              Copier
+            </button>
+          </div>
+
+          <!-- View: Prompt -->
+          <div id="view-prompt" class="preview-view active">
+            <div class="preview-box">
+              <pre id="code-prompt-preview"></pre>
+            </div>
+          </div>
+
+          <!-- View: Markdown -->
+          <div id="view-markdown" class="preview-view">
+            <div class="preview-box">
+              <pre id="code-markdown-preview"></pre>
+            </div>
+          </div>
+
+          <!-- View: Settings / Prompt Customization -->
+          <div id="view-settings" class="preview-view">
+            <div class="settings-card">
+              <h4>Consigne IA pour ce dossier</h4>
+              <p>Choisissez un modèle prédéfini ou rédigez votre propre instruction. Sélectionnez « Aucune consigne » pour livrer des fichiers sources bruts (NotebookLM, Claude Projects, Gemini Gems…).</p>
+              <select id="select-folder-preset" class="manager-select"></select>
+              <textarea id="textarea-folder-prompt" rows="7" placeholder="Consigne personnalisée pour ce dossier..."></textarea>
+              <button id="btn-save-folder-prompt" class="btn-save-prompt" type="button">Enregistrer la consigne</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="manager-toast" class="manager-toast hidden">
+    <span id="toast-icon">✓</span>
+    <span id="toast-msg">Opération réussie</span>
+  </div>
+
+  <script src="../lib/exporter.js"></script>
+  <script src="../lib/jspdf.umd.min.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>

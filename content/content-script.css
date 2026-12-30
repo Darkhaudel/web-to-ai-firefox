@@ -1,0 +1,189 @@
+/* Styles injected by Web & Dossier to IA */
+
+/* Highlight during Element Picker */
+.web2ia-picker-highlight {
+  outline: 3px solid #6366f1 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(99, 102, 241, 0.12) !important;
+  cursor: crosshair !important;
+  transition: outline 0.1s ease, background-color 0.1s ease !important;
+}
+
+/* Highlight during Element Remover */
+.web2ia-remover-highlight {
+  outline: 3px dashed #ef4444 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  cursor: no-drop !important;
+  transition: outline 0.1s ease, background-color 0.1s ease !important;
+}
+
+/* Element removal animation */
+.web2ia-element-removing {
+  opacity: 0 !important;
+  transform: scale(0.95) !important;
+  transition: all 0.25s ease-out !important;
+}
+
+/* Floating Toolbar Banner */
+#web2ia-control-banner {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  background: #111827 !important;
+  color: #f9fafb !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  padding: 10px 18px !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(8px) !important;
+  animation: web2ia-slide-down 0.25s ease-out !important;
+}
+
+#web2ia-control-banner.remover-mode {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+#web2ia-control-banner.picker-mode {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+#web2ia-control-banner span.banner-text {
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#web2ia-control-banner .banner-kbd {
+  background: rgba(255, 255, 255, 0.15) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  margin-left: 4px !important;
+}
+
+#web2ia-control-banner button.banner-btn {
+  background: #374151 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+#web2ia-control-banner button.banner-btn:hover {
+  background: #4b5563 !important;
+}
+
+#web2ia-control-banner button.banner-btn-primary {
+  background: #2563eb !important;
+}
+
+#web2ia-control-banner button.banner-btn-primary:hover {
+  background: #1d4ed8 !important;
+}
+
+/* Toast Injected in Webpage */
+#web2ia-toast {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  background: #1e1b4b !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  padding: 12px 18px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(129, 140, 248, 0.3) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  animation: web2ia-fade-in 0.25s ease-out !important;
+}
+
+@keyframes web2ia-slide-down {
+  from {
+    transform: translate(-50%, -20px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes web2ia-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* YouTube Extraction Progress Banner */
+#web2ia-yt-progress {
+  position: fixed !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  background: #111827 !important;
+  color: #f9fafb !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 10px 18px !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(220, 38, 38, 0.55) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  animation: web2ia-slide-down 0.25s ease-out !important;
+}
+
+#web2ia-yt-progress .yt-prog-dot {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+  flex-shrink: 0 !important;
+}
+
+#web2ia-yt-progress .yt-prog-stop {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+#web2ia-yt-progress .yt-prog-stop:hover {
+  background: #b91c1c !important;
+}
+
+#web2ia-yt-progress .yt-prog-stop:disabled {
+  opacity: 0.6 !important;
+  cursor: wait !important;
+}

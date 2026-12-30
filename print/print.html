@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu & Impression PDF - Web to AI</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <!-- Print Controls Toolbar (Hidden in @media print) -->
+  <nav class="print-toolbar no-print">
+    <div class="toolbar-brand">
+      <span class="toolbar-logo">📄</span>
+      <div>
+        <strong id="toolbar-doc-title">Document pour Impression & PDF</strong>
+        <small id="toolbar-doc-subtitle">Moteur natif Firefox / PDF</small>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="font-size-picker">
+        <label for="print-font-size">Police :</label>
+        <select id="print-font-size">
+          <option value="14px">14px</option>
+          <option value="16px">16px</option>
+          <option value="18px">18px</option>
+          <option value="20px">20px</option>
+        </select>
+      </div>
+
+      <button id="btn-copy-md" class="btn-tb" type="button" title="Copier le contenu au format Markdown">
+        <span>📝</span> Copier Markdown
+      </button>
+
+      <button id="btn-copy-ai" class="btn-tb btn-ai" type="button" title="Copier prêt à coller dans votre IA">
+        <span>✨</span> Copier pour l'IA
+      </button>
+
+      <button id="btn-trigger-print" class="btn-tb btn-primary-print" type="button" title="Ouvrir la boîte d'impression Firefox pour enregistrer en PDF">
+        <span>🖨️</span> Imprimer en PDF
+      </button>
+
+      <button id="btn-close-window" class="btn-tb btn-close" type="button" title="Fermer cet onglet">
+        <span>✕</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Document Container -->
+  <main class="document-container" id="document-render-root">
+    <div class="print-loading" id="print-loading-state">
+      <p>Chargement et mise en page du document...</p>
+    </div>
+  </main>
+
+  <!-- Subtle Toast -->
+  <div id="print-toast" class="print-toast no-print hidden">
+    <span id="print-toast-msg">Copié !</span>
+  </div>
+
+  <script src="../lib/exporter.js"></script>
+  <script src="print.js"></script>
+</body>
+</html>
